@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      (function reduceTest1() {
+        console.error("reduceTest1() called.. 기본사용법");
+
+        var oldArray = [0, 1, 2, 3, 4];
+        oldArray.reduce(function (previousVal, currentVal, index, array) {
+          console.log(previousVal, currentVal, index);
+        });
+      })();
+
+      function reduceTest2() {
+        console.error("reduceTest2() called.. return값 사용하기");
+        var oldArray = [0, 1, 2, 3, 4];
+        var sum = oldArray.reduce(function (previousVal, currentVal) {
+          console.log(previousVal, currentVal);
+          return previousVal + currentVal;
+        });
+        console.log("합계:", sum);
+      }
+
+      function reduceTest3() {
+        console.error("reduceTest3() called.. 초기값 사용하기");
+        var oldArray = [0, 1, 2, 3, 4];
+        var sum = oldArray.reduce(function (previousVal, currentVal) {
+          console.log(previousVal, currentVal);
+          return previousVal + currentVal;
+        }, 2);
+        console.log("합계:", sum);
+      }
+      function reduceTest4() {
+        console.error(
+          "reduceTest4() called.. 배열에서 중복값을 제거하는 함수 구현"
+        );
+        var oldArray = [0, 1, 2, 3, 3, 3, 4, 5, 5, 6, 6];
+        var newArray = oldArray.reduce(function (previousVal, currentVal) {
+          if (previousVal.indexOf(currentVal) < 0) {
+            previousVal.push(currentVal);
+          }
+          return previousVal;
+        }, []);
+        console.log("중복제거후 배열:", newArray);
+      }
+    </script>
+  </head>
+  <body>
+    <h2>고차함수 - reduce()</h2>
+    <div>
+      <!-- 이미 <script> 태그 내에서 ITFE 사용 -> 별도로 호출 불가 -->
+      <input type="text" onclick="reduceTest1()" value="reduce1" />
+      <!-- 두 번째부터 정상 호출 -->
+      <input type="text" onclick="reduceTest2()" value="reduce2" />
+      <input type="text" onclick="reduceTest3()" value="reduce3" />
+      <input type="text" onclick="reduceTest4()" value="reduce4" />
+    </div>
+  </body>
+</html>

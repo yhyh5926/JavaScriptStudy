@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>함수</h2>
+    <script>
+      function fx1(start, end) {
+        let sum = 0;
+        for (let i = 0; i <= end; i++) {
+          sum += i;
+        }
+        console.log(start + "부터 " + end + "까지의 합:" + sum);
+      }
+      console.error("fx1() 호출");
+
+      let fx2 = function () {
+        let name = prompt("이름을 입력하세요", "");
+        let age = prompt("나이를 입력하세요", "20");
+
+        return name + "은(는)" + age + "세 입니다.";
+        console.log("return문 이후 출력문");
+      };
+
+      console.error("fx2() 호출");
+      console.log(fx2());
+
+      let fx3 = (num1, num2) => {
+        return num1 > num2 ? num1 : num2;
+      };
+      console.error("fx3() 호출");
+      console.log("더 큰 수는 " + fx3(10, 20));
+      let fx4 = (v) => "Hello " + v;
+      console.error("fx4() 호출");
+      console.log(fx4("JavaScript"));
+      
+    </script>
+  </body>
+</html>

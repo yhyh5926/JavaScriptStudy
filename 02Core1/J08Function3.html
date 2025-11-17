@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>ES6에서 등장한 let</h2>
+    <script>
+      function myFunc1() {
+        let num1 = 1;
+      }
+
+      function myFunc2() {
+        console.log("myFunc2() 메소드 안의 num1=" + num1);
+      }
+
+      myFunc1();
+
+      for (let i = 0; i < 5; i++) {
+        console.log("for루프 안 i=" + i);
+      }
+
+      console.log("for루프 밖 i=" + i); //에러
+    </script>
+  </body>
+</html>

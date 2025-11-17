@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>조건문 -if문</h2>
+    <script>
+      const age = parseInt(prompt("나이를 입력하세요:", 10), 10);
+
+      let msg = "";
+
+      if (age >= 7 && age <= 12) msg = "초등학생";
+      else if (age >= 13 && age <= 15) msg = "중학생";
+      else if (age >= 16 && age <= 18) msg = "고등학생";
+      else if (age >= 19 && age <= 24) msg = "대학생";
+      else msg = "학생이 아닙니다";
+
+      console.log(msg);
+    </script>
+  </body>
+</html>

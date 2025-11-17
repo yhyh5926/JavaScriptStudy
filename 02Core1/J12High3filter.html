@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      function filterTest1() {
+        console.error("filterTest1() called.. 조건에 맞는 엘리먼트만 추출");
+
+        var oldArray = [1, 2, 3, 4, 5];
+        var newArray = oldArray.filter(function (currentVal) {
+          console.log("현재값:", currentVal);
+          return currentVal <= 3;
+        });
+
+        console.log("newArray:", newArray);
+      }
+
+      function filterTest2() {
+        console.error("filterTest2() called.. JSON 객체 배열 사용 및 검색");
+
+        var oldJsonArray = [
+          { name: "홍길동", salary: 100000 },
+          { name: "김철수", salary: 200000 },
+          { name: "이영희", salary: 300000 },
+          { name: "박영수", salary: 400000 },
+          { name: "최진수", salary: 500000 },
+          { name: "장동건", salary: 600000 },
+        ];
+
+        var newJsonArray = oldJsonArray.filter(function (currentVal) {
+          return currentVal.salary >= 300000;
+        }, undefined);
+
+        console.log("newJSON:", newJsonArray);
+      }
+
+      function filterTest3() {
+        console.error("filterTest3() called.. thisArgs 매개변수 사용하기");
+
+        var oldArray = [1, 2, 3, 4, 5, 50, 100];
+        //콜백함수 내에서 사용할 인수를 객체로 생성
+        var thisArgs = { min: 1, max: 10 };
+        ///콜백함수 정의
+        function getMinMax(value) {
+          //이 조건에 맞는 것만 반환해서 새로운 배열 생성
+          return value >= this.min && value <= this.max;
+        }
+        var newArray = oldArray.filter(getMinMax, thisArgs);
+        console.log("thisArgs사용결과:", newArray);
+      }
+    </script>
+  </head>
+  <body>
+    <h2>고차함수 - filter()</h2>
+    <div>
+      <input type="text" onclick="filterTest1()" value="filter1" />
+      <input type="text" onclick="filterTest2()" value="filter2" />
+      <input type="text" onclick="filterTest3()" value="filter3" />
+    </div>
+  </body>
+</html>

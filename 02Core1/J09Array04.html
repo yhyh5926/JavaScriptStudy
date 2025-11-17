@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>배열</h2>
+    <script>
+      let arr = [1, 2, 3];
+
+      console.error("conat() 사용하기");
+      var newArr3 = arr.concat([66, 77, 88]);
+      cosole.log("newArr3=", newArr3);
+
+      console.error("Array.isArray() 사용하기");
+      console.log(Array.isArray([21, 22, 23])); // true
+      console.log(Array.isArray({ a: 1, b: 2 })); // false
+
+      console.error("join() 사용하기");
+      const word = ["Hello", "World"];
+      const sentence = word.join(" ");
+      console.log("sentence=", sentence);
+
+      console.error("slice() 사용하기");
+      const fruit = ["Banana", "Orange", "Lemon", "Apple", "Mango"];
+      const sliceFruit = fruit.slice(1, 4);
+      console.log("sliceFruit=", sliceFruit);
+
+      console.error("includes() 사용하기");
+      const languages = ["JavaScript", "Python", "Java", "C", "C++"];
+      console.log(languages.includes("Python")); // true
+      console.log(languages.includes("Ruby")); // false
+    </script>
+  </body>
+</html>

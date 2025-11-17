@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      function getGrade() {
+        const kor = document.getElementById("kor").value;
+        const eng = document.getElementById("eng").value;
+        const math = document.getElementById("math").value;
+        const avg = (+kor + eng * 1 + (math - 0)) / 3;
+
+        let strGrade = "";
+
+        console.log(avg);
+        if (avg >= 90) strGrade = "A";
+        else if (avg >= 80) strGrade = "B";
+        else if (avg >= 70) strGrade = "C";
+        else if (avg >= 60) strGrade = "D";
+        else strGrade = "<strike>F</strike>";
+
+        document.getElementById("gradePrint").innerHTML = strGrade;
+        // document.getElementById("gradePrint").innerText = strGrade -> <strike>F</strike 그대로 출력;
+      }
+    </script>
+  </head>
+  <body>
+    <h2>조건문 - if문</h2>
+    <table border="1">
+      <tr>
+        <td>국어</td>
+        <td><input type="text" id="kor" /></td>
+      </tr>
+      <tr>
+        <td>영어</td>
+        <td><input type="text" id="eng" /></td>
+      </tr>
+      <tr>
+        <td>수학</td>
+        <td><input type="text" id="math" /></td>
+      </tr>
+      <tr>
+        <td>학점</td>
+        <td id="gradePrint">학점은 요기에@.@</td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align: center">
+          <button type="button" onclick="getGrade()">학점계산하기</button>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

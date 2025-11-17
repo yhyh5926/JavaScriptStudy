@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>배열</h2>
+    <script>
+      console.error("일반적인 배열 사용");
+      var arr = [1, 2, 3];
+      for (var i = 0; i < arr.length; i++) {
+        console.log("arr[" + i + "]=" + arr[i]);
+      }
+
+      console.error("pop()/push()와 shift()/unshift()");
+      var arr2 = [10, 20, 30];
+      arr2.pop();
+      arr2.push("end");
+      console.log(arr2);
+      arr2.shift();
+      arr2.unshift("start");
+      console.log(arr2);
+
+      console.error("splice() 사용하기");
+      let arr3 = [1, 5, 7];
+      arr3.splice(1, 0, 2, 3, 4);
+      console.log(arr3);
+      arr3.splice(1, 2);
+      console.log(arr3);
+      arr3.splice(0, 0, 50, 51);
+      console.log(arr3);
+      arr.splice(2, 0, 52, 53, 54, 55);
+      console.log(arr3);
+
+      console.error("Array.from() 사용하기");
+      function fromFunction() {
+        console.log("arguments=", arguments);
+        arguments.push1(101); // 유사배열객체에는 배열 함수를 사용할 수 없다.
+        var newArr1 = Array.from(arguments);
+        console.log("newArr1=", newArr1);
+      }
+      fromFunction(98, 99, 100);
+
+      let arr4 = [3, 6, 9];
+      let newArr2 = Array.from(arr4);
+      let newArr3 = arr4;
+      console.warn("얕은복사");
+      newArr2.push;
+      console.log("newArr2=", newArr2);
+      console.log("arr4=", arr4);
+
+      console.warn("참조복사");
+      newArr3.push(12);
+      console.log("newArr3=", newArr3);
+      console.log("arr4=", arr4);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <script>
+    function mapTest1() {
+      console.error("mapTest1() called.. 기본사용법");
+
+      var oldArray = [1, 2, 3, 4, 5];
+      var newArray = oldArray.map(function (currentVal, index, array) {
+        console.log("현재값:", currentVal, " 인덱스:", index, " 배열:", array);
+        return currentVal * 2;
+      });
+
+      console.log("newArray:", newArray);
+    }
+
+    function mapTest2() {
+      console.error("mapTest2() called.. JSON 객체 배열 활용하기");
+
+      var oldJSON = [
+        { name: "홍길동", salary: 3000000 },
+        { name: "김철수", salary: 4000000 },
+        { name: "이영희", salary: 5000000 },
+        { name: "박영수", salary: 6000000 },
+      ];
+
+      var newJSON = oldJSON.map(function (currentVal) {
+        var returnObj = {};
+        returnObj[currentVal.name] = currentVal.salary;
+        return returnObj;
+      });
+      console.log("newJSON:", newJSON);
+    }
+
+    function mapTest3() {
+      console.error("mapTest3() called..  화살표 함수 사용하기");
+
+      var oldArray = [1, 2, 3, 4, 5];
+      var newArray = oldArray.map((num) => {
+        return Math.pow(num, 2);
+      });
+
+      console.log("newArray:", newArray);
+    }
+  </script>
+  <body>
+    <h2>고차함수 - map()</h2>
+    <div>
+      <input type="text" onclick="mapTest1()" value="map1" />
+      <input type="text" onclick="mapTest2()" value="map2" />
+      <input type="text" onclick="mapTest3()" value="map3" />
+    </div>
+  </body>
+</html>

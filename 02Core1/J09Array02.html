@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      let studentArray = new Array();
+      let getAverage = () => {
+        let numOfStudent = document.getElementById("numOfStudent").value;
+        let total = 0;
+        for (let i = 0; i < numOfStudent; i++) {
+          studentArray[i] = parseInt(
+            prompt(i + 1 + "번째 학생의 점수를 입력하세요", "77")
+          );
+          total += studentArray[i];
+        }
+        let average = total / numOfStudent;
+        let stringResult = "";
+        for (let i = 0; i < numOfStudent; i++) {
+          stringResult += i + 1 + "번째학생의 점수:" + studentArray[i] + "\r\n";
+        }
+        stringResult += "총점" + total + ", 평균:" + average;
+        alert(stringResult);
+      };
+    </script>
+  </head>
+  <body>
+    <h2>배열을 이용한 평균 구하기</h2>
+    <table border="1">
+      <tr>
+        <td>학생수 입력:</td>
+        <td><input type="number" id="numOfStudent" size="5" value="1" /></td>
+      </tr>
+      <tr>
+        <td>
+          <button type="button" onclick="getAverage()">평균구하기</button>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

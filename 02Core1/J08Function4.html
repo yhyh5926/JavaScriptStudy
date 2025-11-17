@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>기본 매개변수 (Default paramter)</h2>
+    <script>
+      var func1 = function (a, b, c) {
+        console.log(a, b, c);
+      };
+
+      function func2(a, b, c) {
+        if (b == undefined) b = "morning";
+        if (c == undefined) c = "sir";
+
+        console.log(a, b, c);
+      }
+
+      var func3 = (a, b = 2, c = 3) => {
+        console.log(a, b, c);
+      };
+
+      func1("1");
+      func2("good");
+      func3(1);
+      func3("나는", "java", "개발자");
+    </script>
+  </body>
+</html>
